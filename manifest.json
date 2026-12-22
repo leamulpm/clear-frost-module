@@ -1,0 +1,129 @@
+{
+  "id": "clear-frost",
+  "name": "Clear Frost",
+  "version": "1.0.0",
+  "description": "Keeps Mochy's original layout and clean translucent frost while removing shiny edges, specular highlights, floating shadows, the detached bottom bar, and low-contrast overlays.",
+  "author": "leamulpm",
+  "category": "looks",
+  "subcategory": "theme",
+  "flairs": ["Clean Frost", "High Contrast", "Docked Bar"],
+  "icon": "icon.png",
+  "banner": "banner.png",
+  "look": {
+    "bottomBar": "MODULE"
+  },
+  "glass": {
+    "shader": "glass.agsl",
+    "blur": 14,
+    "margin": 8,
+    "outline": false,
+    "shadow": false,
+    "uniforms": {
+      "tintAlpha": 0.76,
+      "adaptBoost": 0.16,
+      "peakDamp": 0.45
+    },
+    "fallback": {
+      "tint": "#DE131316",
+      "rim": "#00000000",
+      "sheen": 0
+    }
+  },
+  "bar": {
+    "height": 58,
+    "side": 0,
+    "corner": 0,
+    "glass": true,
+    "outline": false,
+    "shadow": false,
+    "labels": "never",
+    "iconSize": 24,
+    "color": "#C4C4CE",
+    "active": "#FFFFFF",
+    "indicator": {
+      "type": "line",
+      "color": "accent",
+      "corner": 2
+    },
+    "drag": true
+  },
+  "sheet": {
+    "surface": "#F20E0E12",
+    "rowSurface": "#FF1A1A20",
+    "ink": "#FFFFFF",
+    "dim": 0.68
+  },
+  "menu": {
+    "layout": "card",
+    "dim": 0.78,
+    "backdropBlur": 0,
+    "fill": ["#111116"],
+    "activeFill": "accent",
+    "ink": "#FFFFFF",
+    "labelColor": "#FFFFFF",
+    "corner": 14,
+    "atBottom": true
+  },
+  "floating": {
+    "bubble": ["#101014"],
+    "ink": "#FFFFFF",
+    "waiting": "#CFCFD9",
+    "soft": "#A8A8B6",
+    "corner": 12,
+    "tail": false,
+    "coverShape": "rounded",
+    "coverCorner": 8,
+    "opacity": 0.96,
+    "shadow": false
+  },
+  "settings": [
+    {
+      "key": "contrast",
+      "label": "Translucent contrast",
+      "description": "How strongly the frosted bars darken behind icons and text. Higher values keep foreground controls crisp even over bright album art.",
+      "type": "select",
+      "default": "high",
+      "options": [
+        {
+          "value": "balanced",
+          "label": "Balanced frost",
+          "description": "More blurred color shows through while still protecting white icons.",
+          "glass": {
+            "blur": 14,
+            "uniforms": {
+              "tintAlpha": 0.68,
+              "adaptBoost": 0.20,
+              "peakDamp": 0.40
+            }
+          }
+        },
+        {
+          "value": "high",
+          "label": "High contrast",
+          "description": "Clean translucent blur with crisp, effortless readability.",
+          "glass": {
+            "blur": 14,
+            "uniforms": {
+              "tintAlpha": 0.76,
+              "adaptBoost": 0.16,
+              "peakDamp": 0.45
+            }
+          }
+        },
+        {
+          "value": "extra",
+          "label": "Extra crisp",
+          "description": "Maximum readability with subtle frosted translucency.",
+          "glass": {
+            "blur": 18,
+            "uniforms": {
+              "tintAlpha": 0.85,
+              "adaptBoost": 0.10,
+              "peakDamp": 0.55
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

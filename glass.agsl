@@ -1,0 +1,21 @@
+// Clear Frost chrome glass shader for Mochy Music.
+// Keeps clean frosted translucency with zero shiny edges, zero specular
+// highlights, and adaptive contrast so icons and text stay crisp over any art.
+uniform shader content;
+layout(color) uniform half4 chrome;
+uniform float tintAlpha;
+uniform float adaptBoost;
+uniform float peakDamp;
+
+half4 main(float2 p) {
+    float4 sampled = float4(content.eval(p));
+    float3 bg = sampled.rgb;
+    float luma = dot(bg, float3(0.2126, 0.7152, 0.0722));
+    // Softly compress bright highlights in the blurred backdrop without killing color
+    float3 damped = bg / (1.0 + luma * peakDamp);
+    // Boost dark scrim slightly when bright content scrolls behind the bar
+    float scrim = clamp(tintAlpha + luma * adaptBoost, 0.55, 0.95);
+    float3 baseRgb = float4(chrome).rgb;
+    float3 outRgb = mix(damped, baseRgb, scrim);
+    return half4(outRgb, 1.0);
+}
