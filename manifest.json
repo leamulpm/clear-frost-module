@@ -1,7 +1,7 @@
 {
   "id": "clear-frost",
   "name": "Clear Frost",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Keeps Mochy's original layout and clean translucent frost while removing shiny edges, specular highlights, floating shadows, the detached bottom bar, and low-contrast overlays.",
   "author": "leamulpm",
   "category": "looks",
@@ -30,7 +30,7 @@
     }
   },
   "bar": {
-    "height": 58,
+    "height": 64,
     "side": 0,
     "corner": 0,
     "glass": true,
@@ -46,6 +46,15 @@
       "corner": 2
     },
     "drag": true
+  },
+  "theme": {
+    "screen": {
+      "shader": "dock.agsl",
+      "when": "fillBottom",
+      "uniforms": {
+        "fillDp": "$bottomFillDp"
+      }
+    }
   },
   "sheet": {
     "surface": "#F20E0E12",
@@ -76,7 +85,66 @@
     "opacity": 0.96,
     "shadow": false
   },
+  "pages": [
+    {
+      "id": "dock_setup",
+      "title": "Clear Frost",
+      "subtitle": "Docked bar & frost contrast",
+      "inSettings": true,
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Flush bottom bar"
+        },
+        {
+          "type": "text",
+          "text": "Turn on Slim navigation bar below to drop the bottom bar and mini player 16 dp closer to the bottom edge. Flush bottom edge then seamlessly extends the bar across the remaining gesture strip."
+        },
+        {
+          "type": "appSetting",
+          "key": "slimnavbar",
+          "corner": 14
+        },
+        {
+          "type": "setting",
+          "key": "fillBottom"
+        },
+        {
+          "type": "setting",
+          "key": "bottomFillDp"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "heading",
+          "text": "Frost contrast"
+        },
+        {
+          "type": "setting",
+          "key": "contrast"
+        }
+      ]
+    }
+  ],
   "settings": [
+    {
+      "key": "fillBottom",
+      "label": "Flush bottom edge",
+      "description": "Extends the frosted navigation bar all the way to the bottom pixel of the screen so tracks never peek underneath (Android 13+).",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "bottomFillDp",
+      "label": "Bottom fill height (dp)",
+      "description": "Height of the seamless bottom extension. Use 12 with Slim navigation bar ON (recommended), or around 28 if Slim navigation bar is OFF.",
+      "type": "slider",
+      "default": "12",
+      "min": 0,
+      "max": 40,
+      "step": 1
+    },
     {
       "key": "contrast",
       "label": "Translucent contrast",

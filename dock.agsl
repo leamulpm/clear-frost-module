@@ -1,0 +1,17 @@
+// Clear Frost bottom-dock extension shader (theme.screen, Android 13+).
+// Extends the bottom edge of the docked navigation bar cleanly through the
+// gesture-bar strip to the very bottom pixel of the screen so scrolled tracks
+// never peek out underneath the bar. Uses no time uniform (zero idle cost).
+uniform shader content;
+uniform float2 size;
+uniform float density;
+uniform float fillDp;
+
+half4 main(float2 p) {
+    float stripPx = fillDp * density;
+    float cutoff = size.y - stripPx;
+    if (p.y > cutoff && stripPx > 0.5) {
+        return content.eval(float2(p.x, cutoff - 1.0 * density));
+    }
+    return content.eval(p);
+}
